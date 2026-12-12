@@ -1,5 +1,8 @@
+=========================================
 IMPORTANT POINTS FOR LLD PROBLEM SOLVING
 =========================================
+
+==============================================================================================================================================================================================================================
 
 1. Clarify Requirements
 -----------------------
@@ -21,6 +24,26 @@ Example:
 Always document important concurrency expectations, including what must never
 happen when multiple requests are processed simultaneously.
 
+==============================================================================================================================================================================================================================
+
+LLD Case Study Solution Steps:
+
+1. Understanding Problem Statement
+2. Requirement Gathering
+3. Clarify requirements
+    3.1 Scope:        In = ___ ; Out = UI, auth, ___
+    3.2 Actors:       ___, ___, admin
+    3.3 Counts:       ___ per ___ (1:N), ___ per ___
+    3.4 Rules:        pricing / allocation / limits / cancellation = ___ (pluggable)
+    3.5  States:       <CoreObject>: ___ → ___ → ___
+    3.6 Edge cases:   unavailable / payment fail / cancel / concurrency
+    3.7 Extensible:   new ___ types, new ___ modes → Strategy / Factory
+    3.8 Summary:      "So I'll design ___ with ___."
+
+4. Class Diagram + Relationship b/w Entities + Design Patterns
+5. Schema Desgin + Attributes (PK + FK + attrib) + Cardinalities
+
+==============================================================================================================================================================================================================================
 
 HOW TO MAKE DESIGN PATTERNS VISIBLE IN AN LLD SOLUTION
 =======================================================
@@ -79,3 +102,5 @@ Example:
 
 The event object allows each observer to decide how to react to the event
 without tightly coupling the subject to a specific observer implementation.
+
+==============================================================================================================================================================================================================================
