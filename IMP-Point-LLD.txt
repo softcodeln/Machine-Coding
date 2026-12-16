@@ -2,7 +2,7 @@
 IMPORTANT POINTS FOR LLD PROBLEM SOLVING
 =========================================
 
-==============================================================================================================================================================================================================================
+++++++++++=======================================================================================================================================++++++++++
 
 1. Clarify Requirements
 -----------------------
@@ -24,7 +24,7 @@ Example:
 Always document important concurrency expectations, including what must never
 happen when multiple requests are processed simultaneously.
 
-==============================================================================================================================================================================================================================
+++++++++++=======================================================================================================================================++++++++++
 
 LLD Case Study Solution Steps:
 
@@ -43,7 +43,7 @@ LLD Case Study Solution Steps:
 4. Class Diagram + Relationship b/w Entities + Design Patterns
 5. Schema Desgin + Attributes (PK + FK + attrib) + Cardinalities
 
-==============================================================================================================================================================================================================================
+++++++++++=======================================================================================================================================++++++++++
 
 HOW TO MAKE DESIGN PATTERNS VISIBLE IN AN LLD SOLUTION
 =======================================================
@@ -72,6 +72,17 @@ A. Facade Design Pattern
 - Clearly show the client, facade, and subsystems in the class diagram or
   interaction flow.
 
+B. Adapter design pattern
+To make the Adapter pattern visible:
+
+1. Clearly name and identify the four roles. Label them with stereotypes on the diagram:
+   - Target: «interface» PaymentGateway with pay(countryCode, amount) : PaymentResult. This is the interface our app wants.
+   - Adaptee: «external» StripePaymentGateway, «external» RazorpayPaymentGateway. Third-party classes we can't change.
+   - Adapter: StripeGatewayAdapter, RazorpayGatewayAdapter. They implement Target and wrap an Adaptee.
+   - Client: CardPayment, UpiPayment. They talk only to PaymentGateway.
+
+2. Make the mismatch obvious. The whole point of Adapter is that the external API doesn't match ours.
+  Your diagram already shows this nicely (pay(amount, country) vs paying(countryCode, amount));make it explicit:
 
 3. Behavioral Design Patterns
 -----------------------------
@@ -103,4 +114,20 @@ Example:
 The event object allows each observer to decide how to react to the event
 without tightly coupling the subject to a specific observer implementation.
 
-==============================================================================================================================================================================================================================
+
+B. Strategy design pattern
+To make the Strategy pattern visible:
+
+1. Clearly name and identify the roles:
+   - Strategy interface:
+              «interface» PricingStrategy, «interface» SpotAssignmentStrategy, «interface» PaymentMethod
+   - Concrete strategies:
+              HourlyPricing, NearestSpotAssignment, CashPayment / CardPayment / UpiPayment
+   - Context:
+              ParkingService, which holds the interface type, never a concrete class
+   - Strategy operation:
+              calculateFee(ticket) : Money, assignSpot(gate, vehicleType) : Spot
+
+2. Show two or three concrete strategies to prove they're interchangeable
+   - PricingStrategy ← HourlyPricing, FlatRatePricing, WeekendPricing
+++++++++++=======================================================================================================================================++++++++++
